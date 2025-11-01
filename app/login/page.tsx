@@ -12,20 +12,16 @@ import { useState } from "react";
 import { cn } from "@/lib/utils";
 import { signIn } from "@/lib/auth-client";
 
-export default function Home() {
+export default function Login() {
 	const [loading, setLoading] = useState(false);
 	return (
-		<main>
-			<Card className="max-w-md">
-				<CardHeader>
-					<CardTitle className="text-lg md:text-xl">Sign In</CardTitle>
-
-					<CardDescription className="text-xs md:text-sm">
-						Enter your email below to login to your account
-					</CardDescription>
+		<main className="flex items-center justify-center h-screen">
+			<Card className="max-w-md w-full">
+				<CardHeader className="text-center">
+					<CardTitle className="text-lg md:text-xl">Tere Tulemast</CardTitle>
 				</CardHeader>
 
-				<CardContent>
+				<CardContent className="-mt-3">
 					<div className="grid gap-4">
 						<div
 							className={cn(
@@ -84,7 +80,7 @@ export default function Home() {
 										d="M130.55 50.479c24.514 0 41.05 10.589 50.479 19.438l36.844-35.974C195.245 12.91 165.798 0 130.55 0C79.49 0 35.393 29.301 13.925 71.947l42.211 32.783c10.59-31.477 39.891-54.251 74.414-54.251"
 									></path>
 								</svg>
-								Sign in with Google
+								Jätka Google'ga
 							</Button>
 						</div>
 					</div>
