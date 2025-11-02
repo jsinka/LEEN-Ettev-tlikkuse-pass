@@ -96,7 +96,7 @@ export default function SkillsPage() {
 							</Button>
 							<Link href="/">
 								<Button variant="outline" type="button">
-									Tühista
+									Tagasi
 								</Button>
 							</Link>
 						</Field>

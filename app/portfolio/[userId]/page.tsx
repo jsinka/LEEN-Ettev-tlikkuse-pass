@@ -324,7 +324,7 @@ export default async function PortfolioPage({
 					{(userSkills?.skills || userSkills?.languages) && (
 						<section className="flex items-center justify-between">
 							{userSkills?.skills && (
-								<div>
+								<div className="max-w-xs w-full">
 									<h2 className="text-xs uppercase tracking-widest text-muted-foreground mb-4 font-medium flex items-center gap-2">
 										<Code className="w-4 h-4" />
 										Skills
@@ -335,7 +335,7 @@ export default async function PortfolioPage({
 								</div>
 							)}
 							{userSkills?.languages && (
-								<div>
+								<div className="max-w-xs w-full">
 									<h2 className="text-xs uppercase tracking-widest text-muted-foreground mb-4 font-medium flex items-center gap-2">
 										<Languages className="w-4 h-4" />
 										Languages
