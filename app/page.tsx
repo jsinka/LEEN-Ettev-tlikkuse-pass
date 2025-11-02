@@ -41,8 +41,14 @@ export default function Home() {
 			</header>
 
 			{session ? (
-				<section className="flex flex-col gap-6 items-center justify-center mt-96">
-					<div className="flex flex-col md:flex-row items-center gap-4">
+				<section className="flex flex-col gap-6 items-center justify-center mt-44">
+					<span className="uppercase font-medium -mb-4 text-sm lg:text-lg">
+						Ettevõtlikkuse pass
+					</span>
+					<h1 className="text-4xl lg:text-8xl font-bold text-center">
+						Tee nähtamatud <br /> oskused nähtavaks
+					</h1>
+					<div className="flex flex-col md:flex-row items-center gap-4 mt-8">
 						<Link
 							href="/edit/personal"
 							className="hover:-translate-y-4 hover:rotate-3 transition-all duration-200"
@@ -76,7 +82,7 @@ export default function Home() {
 						href="/edit/experience"
 						className="hover:-translate-y-1 transition-all duration-200"
 					>
-						<Button variant="ghost">Lisa kogemus</Button>
+						<Button variant="outline">Lisa kogemus</Button>
 					</Link>
 
 					<Link

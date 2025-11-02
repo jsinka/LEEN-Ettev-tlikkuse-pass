@@ -41,7 +41,6 @@ import {
 } from "lucide-react";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { Input } from "@/components/ui/input";
 
 export default async function PortfolioPage({
 	params,
@@ -86,11 +85,19 @@ export default async function PortfolioPage({
 	}
 
 	const socialIcons = {
-		linkedin: { icon: Linkedin, label: "LinkedIn" },
-		github: { icon: Github, label: "GitHub" },
-		instagram: { icon: Instagram, label: "Instagram" },
-		x: { icon: Twitter, label: "X" },
-		tiktok: { icon: Music2, label: "TikTok" },
+		linkedin: {
+			icon: Linkedin,
+			label: "LinkedIn",
+			url: "https://linkedin.com/in/",
+		},
+		github: { icon: Github, label: "GitHub", url: "https://github.com/" },
+		instagram: {
+			icon: Instagram,
+			label: "Instagram",
+			url: "https://instagram.com/",
+		},
+		x: { icon: Twitter, label: "X", url: "https://x.com/" },
+		tiktok: { icon: Music2, label: "TikTok", url: "https://tiktok.com/@" },
 	};
 
 	return (
@@ -140,10 +147,14 @@ export default async function PortfolioPage({
 										const social = socialIcons[key as keyof typeof socialIcons];
 										if (!social) return null;
 										const Icon = social.icon;
+										// Build full URL: if value already starts with http, use it as-is, otherwise prepend platform URL
+										const fullUrl = String(value).startsWith("http")
+											? String(value)
+											: social.url + String(value);
 										return (
 											<Link
 												key={key}
-												href={String(value)}
+												href={fullUrl}
 												target="_blank"
 												rel="noopener noreferrer"
 												className="text-neutral-600 hover:text-neutral-900 transition-colors"
@@ -352,7 +363,7 @@ export default async function PortfolioPage({
 						</section>
 					)}
 
-					<div className="flex gap-2 items-center">
+					<div className="flex gap-2 items-center mt-12">
 						<PassDialog userExperiences={userExperiences} />
 						<Link href="/">
 							<Button variant="ghost">Mine tagasi</Button>
