@@ -1,4 +1,10 @@
-import { pgTable, text, timestamp, boolean } from "drizzle-orm/pg-core";
+import {
+	pgTable,
+	text,
+	timestamp,
+	boolean,
+	integer,
+} from "drizzle-orm/pg-core";
 
 export const user = pgTable("user", {
 	id: text("id").primaryKey(),
@@ -60,4 +66,102 @@ export const verification = pgTable("verification", {
 		.notNull(),
 });
 
-export const schema = { user, session, account, verification };
+export const profile = pgTable("profile", {
+	id: text("id").primaryKey(),
+	userId: text("user_id")
+		.notNull()
+		.references(() => user.id, { onDelete: "cascade" })
+		.unique(),
+	fullName: text("full_name").notNull(),
+	email: text("email").notNull(),
+	phone: text("phone").notNull(),
+	address: text("address").notNull(),
+	birthYear: integer("birth_year").notNull(),
+	about: text("about").notNull(),
+	createdAt: timestamp("created_at").defaultNow().notNull(),
+	updatedAt: timestamp("updated_at")
+		.defaultNow()
+		.$onUpdate(() => /* @__PURE__ */ new Date())
+		.notNull(),
+});
+
+export const socialLinks = pgTable("social_links", {
+	id: text("id").primaryKey(),
+	userId: text("user_id")
+		.notNull()
+		.references(() => user.id, { onDelete: "cascade" })
+		.unique(),
+	linkedin: text("linkedin"),
+	instagram: text("instagram"),
+	tiktok: text("tiktok"),
+	github: text("github"),
+	x: text("x"),
+	createdAt: timestamp("created_at").defaultNow().notNull(),
+	updatedAt: timestamp("updated_at")
+		.defaultNow()
+		.$onUpdate(() => /* @__PURE__ */ new Date())
+		.notNull(),
+});
+
+export const skills = pgTable("skills", {
+	id: text("id").primaryKey(),
+	userId: text("user_id")
+		.notNull()
+		.references(() => user.id, { onDelete: "cascade" })
+		.unique(),
+	skills: text("skills").notNull(),
+	languages: text("languages").notNull(),
+	createdAt: timestamp("created_at").defaultNow().notNull(),
+	updatedAt: timestamp("updated_at")
+		.defaultNow()
+		.$onUpdate(() => /* @__PURE__ */ new Date())
+		.notNull(),
+});
+
+export const workExperience = pgTable("work_experience", {
+	id: text("id").primaryKey(),
+	userId: text("user_id")
+		.notNull()
+		.references(() => user.id, { onDelete: "cascade" }),
+	company: text("company").notNull(),
+	position: text("position").notNull(),
+	startDate: text("start_date").notNull(),
+	endDate: text("end_date"),
+	description: text("description").notNull(),
+	order: integer("order").notNull().default(0),
+	createdAt: timestamp("created_at").defaultNow().notNull(),
+	updatedAt: timestamp("updated_at")
+		.defaultNow()
+		.$onUpdate(() => /* @__PURE__ */ new Date())
+		.notNull(),
+});
+
+export const education = pgTable("education", {
+	id: text("id").primaryKey(),
+	userId: text("user_id")
+		.notNull()
+		.references(() => user.id, { onDelete: "cascade" }),
+	institution: text("institution").notNull(),
+	degree: text("degree").notNull(),
+	startDate: text("start_date").notNull(),
+	endDate: text("end_date"),
+	description: text("description"),
+	order: integer("order").notNull().default(0),
+	createdAt: timestamp("created_at").defaultNow().notNull(),
+	updatedAt: timestamp("updated_at")
+		.defaultNow()
+		.$onUpdate(() => /* @__PURE__ */ new Date())
+		.notNull(),
+});
+
+export const schema = {
+	user,
+	session,
+	account,
+	verification,
+	profile,
+	socialLinks,
+	skills,
+	workExperience,
+	education,
+};
