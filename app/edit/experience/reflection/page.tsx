@@ -158,7 +158,7 @@ export default function ReflectionPage() {
 						<Field orientation="horizontal">
 							<Dialog>
 								<DialogTrigger asChild>
-									<Button disabled={saving}>
+									<Button type="submit" disabled={saving}>
 										{saving ? "Saadame..." : "Saada kinnitamiseks"}
 									</Button>
 								</DialogTrigger>
