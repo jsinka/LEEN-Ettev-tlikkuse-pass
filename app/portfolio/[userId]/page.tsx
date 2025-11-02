@@ -3,7 +3,9 @@ import {
 	Dialog,
 	DialogClose,
 	DialogContent,
+	DialogDescription,
 	DialogFooter,
+	DialogHeader,
 	DialogTitle,
 	DialogTrigger,
 } from "@/components/ui/dialog";
@@ -13,6 +15,7 @@ import {
 	WorkEducationToggleButton,
 	WorkEducationToggleContent,
 } from "@/components/portfolio/WorkEducationToggle";
+import { PassDialog } from "@/components/portfolio/PassDialog";
 import { db } from "@/db/drizzle";
 import {
 	profile,
@@ -38,6 +41,7 @@ import {
 } from "lucide-react";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { Input } from "@/components/ui/input";
 
 export default async function PortfolioPage({
 	params,
@@ -349,7 +353,7 @@ export default async function PortfolioPage({
 					)}
 
 					<div className="flex gap-2 items-center">
-						<Button>Loo pass jagamiseks</Button>
+						<PassDialog userExperiences={userExperiences} />
 						<Link href="/">
 							<Button variant="ghost">Mine tagasi</Button>
 						</Link>
