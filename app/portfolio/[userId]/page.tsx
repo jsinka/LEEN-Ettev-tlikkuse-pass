@@ -181,7 +181,7 @@ export default async function PortfolioPage({
 				)}
 
 				{(userSkills?.skills || userSkills?.languages) && (
-					<section className="grid sm:grid-cols-2 gap-12">
+					<section className="flex items-center justify-center">
 						{userSkills?.skills && (
 							<div>
 								<h2 className="text-xs uppercase tracking-widest text-muted-foreground mb-4 font-medium flex items-center gap-2">
