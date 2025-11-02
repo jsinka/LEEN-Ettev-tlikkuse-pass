@@ -12,7 +12,10 @@ export default function Home() {
 	return (
 		<main>
 			<header className="flex items-center justify-between max-w-7xl mx-auto mt-4">
-				<Link href="/">
+				<Link
+					href="/"
+					className="hover:translate-x-2 hover:rotate-6 transition-all duration-200"
+				>
 					<span className="font-semibold text-xl">LEEN</span>
 				</Link>
 
@@ -40,28 +43,46 @@ export default function Home() {
 			{session ? (
 				<section className="flex flex-col gap-6 items-center justify-center mt-96">
 					<div className="flex flex-col md:flex-row items-center gap-4">
-						<Link href="/edit/personal">
+						<Link
+							href="/edit/personal"
+							className="hover:-translate-y-4 hover:rotate-3 transition-all duration-200"
+						>
 							<Button variant="outline">Isikuandmed</Button>
 						</Link>
 
-						<Link href="/edit/work">
+						<Link
+							href="/edit/work"
+							className="hover:-translate-y-4 hover:rotate-2 transition-all duration-200"
+						>
 							<Button variant="outline">Töökogemus & Haridus</Button>
 						</Link>
 
-						<Link href="/edit/skills">
+						<Link
+							href="/edit/skills"
+							className="hover:-translate-y-4 hover:-rotate-2 transition-all duration-200"
+						>
 							<Button variant="outline">Oskused & Keeled</Button>
 						</Link>
 
-						<Link href="/edit/social">
+						<Link
+							href="/edit/social"
+							className="hover:-translate-y-4 hover:-rotate-3 transition-all duration-200"
+						>
 							<Button variant="outline">Sotsiaalmeedia</Button>
 						</Link>
 					</div>
 
-					<Link href="/edit/experience">
+					<Link
+						href="/edit/experience"
+						className="hover:-translate-y-1 transition-all duration-200"
+					>
 						<Button variant="ghost">Lisa kogemus</Button>
 					</Link>
 
-					<Link href={`/portfolio/${session?.userId}`}>
+					<Link
+						href={`/portfolio/${session?.userId}`}
+						className="hover:translate-y-1 transition-all duration-200"
+					>
 						<Button>Vaata Portfoliot</Button>
 					</Link>
 				</section>
