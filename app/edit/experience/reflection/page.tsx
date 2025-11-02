@@ -20,6 +20,7 @@ import {
 } from "@/components/ui/dialog";
 import { Input } from "@/components/ui/input";
 import { useSession } from "@/lib/auth-client";
+import Link from "next/link";
 
 export default function ReflectionPage() {
 	const router = useRouter();
@@ -155,14 +156,10 @@ export default function ReflectionPage() {
 						<Reflection reflection={reflection} setReflection={setReflection} />
 
 						<Field orientation="horizontal">
-							<Button type="submit" disabled={saving}>
-								{saving ? "Saadame..." : "Saada Kandideerimiseks"}
-							</Button>
-
 							<Dialog>
 								<DialogTrigger asChild>
-									<Button type="button" variant="outline">
-										E-posti kinnitajale
+									<Button disabled={saving}>
+										{saving ? "Saadame..." : "Saada kinnitamiseks"}
 									</Button>
 								</DialogTrigger>
 								<DialogContent className="sm:max-w-xl">
@@ -187,7 +184,9 @@ export default function ReflectionPage() {
 										<DialogClose asChild>
 											<Button variant="outline">Cancel</Button>
 										</DialogClose>
-										<Button type="button">Saada E-post</Button>
+										<Link href={`/portfolio/${session?.userId}`}>
+											<Button type="submit">Saada</Button>
+										</Link>
 									</DialogFooter>
 								</DialogContent>
 							</Dialog>

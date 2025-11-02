@@ -347,6 +347,13 @@ export default async function PortfolioPage({
 							)}
 						</section>
 					)}
+
+					<div className="flex gap-2 items-center">
+						<Button>Loo pass jagamiseks</Button>
+						<Link href="/">
+							<Button variant="ghost">Mine tagasi</Button>
+						</Link>
+					</div>
 				</div>
 			</main>
 		</WorkEducationToggleProvider>
