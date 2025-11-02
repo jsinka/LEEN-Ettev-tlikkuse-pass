@@ -38,7 +38,7 @@ export default function Home() {
 			</header>
 
 			{session ? (
-				<section className="flex items-center justify-center mt-96">
+				<section className="flex flex-col gap-6 items-center justify-center mt-96">
 					<div className="flex flex-col md:flex-row items-center gap-4">
 						<Link href="/edit/personal">
 							<Button variant="outline">Isikuandmed</Button>
@@ -56,6 +56,10 @@ export default function Home() {
 							<Button variant="outline">Sotsiaalmeedia</Button>
 						</Link>
 					</div>
+
+					<Link href={`/portfolio/${session?.userId}`}>
+						<Button>Vaata Portfoliot</Button>
+					</Link>
 				</section>
 			) : null}
 		</main>
