@@ -44,7 +44,7 @@ export default function Home() {
 							<Button variant="outline">Isikuandmed</Button>
 						</Link>
 
-						<Link href="/edit/experience">
+						<Link href="/edit/work">
 							<Button variant="outline">Töökogemus & Haridus</Button>
 						</Link>
 
@@ -56,6 +56,10 @@ export default function Home() {
 							<Button variant="outline">Sotsiaalmeedia</Button>
 						</Link>
 					</div>
+
+					<Link href="/edit/experience">
+						<Button variant="ghost">Lisa kogemus</Button>
+					</Link>
 
 					<Link href={`/portfolio/${session?.userId}`}>
 						<Button>Vaata Portfoliot</Button>

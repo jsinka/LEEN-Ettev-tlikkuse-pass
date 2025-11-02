@@ -154,6 +154,30 @@ export const education = pgTable("education", {
 		.notNull(),
 });
 
+export const experience = pgTable("experience", {
+	id: text("id").primaryKey(),
+	userId: text("user_id")
+		.notNull()
+		.references(() => user.id, { onDelete: "cascade" }),
+	activityName: text("activity_name").notNull(),
+	date: text("date").notNull(),
+	duration: text("duration").notNull(),
+	location: text("location").notNull(),
+	description: text("description").notNull(),
+	giverName: text("giver_name").notNull(),
+	giverPosition: text("giver_position").notNull(),
+	whatYouDid: text("what_you_did"),
+	whatWentWell: text("what_went_well"),
+	whatYouLearned: text("what_you_learned"),
+	howToUseInFuture: text("how_to_use_in_future"),
+	order: integer("order").notNull().default(0),
+	createdAt: timestamp("created_at").defaultNow().notNull(),
+	updatedAt: timestamp("updated_at")
+		.defaultNow()
+		.$onUpdate(() => /* @__PURE__ */ new Date())
+		.notNull(),
+});
+
 export const schema = {
 	user,
 	session,
@@ -164,4 +188,5 @@ export const schema = {
 	skills,
 	workExperience,
 	education,
+	experience,
 };
